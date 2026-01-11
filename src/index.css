@@ -1,13 +1,80 @@
-body {
+html, body, #root {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  padding: 0;
+  overflow: hidden;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "SF Pro Text",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
     sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ============================
+   BASE CANVAS COLOR
+============================ */
+body {
+  background-color: #e8e1d6;
+}
+
+/* ============================
+   LARGE SOFT COLOR SHAPES
+   (THIS IS THE KEY EFFECT)
+============================ */
+.bg-shape {
+  position: fixed;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shape.one {
+  background: #ffffff;
+  top: -200px;
+  left: -200px;
+}
+
+.bg-shape.two {
+  background: #d8cfc0;
+  bottom: -250px;
+  right: -250px;
+}
+
+/* ============================
+   SLOW DRIFT ANIMATION
+============================ */
+.bg-shape {
+  animation: drift 25s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(80px, 60px);
+  }
+}
+
+/* ============================
+   SUBTLE FILM GRAIN
+============================ */
+#root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 5;
 }
